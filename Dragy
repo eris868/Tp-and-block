@@ -1,0 +1,22 @@
+-- [[ DRAGY HUB: OBFUSCATED CORE ]]
+-- Designed for Mobile & Desktop | Vertical Glass Edition
+
+local _dec = function(data)
+    local b = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+    data = string.gsub(data, '[^'..b..'=]', '')
+    return (data:gsub('.', function(x)
+        if (x == '=') then return '' end
+        local r,f='',(b:find(x)-1)
+        for i=6,1,-1 do r=r..(f%2^i-f%2^(i-1)>0 and '1' or '0') end
+        return r;
+    end):gsub('%d%d%d%d%d%d%d%d', function(x)
+        local c=0
+        for i=1,8 do c=c+(x:sub(i,i)=='1' and 2^(8-i) or 0) end
+        return string.char(c)
+    end))
+end
+
+-- Your full GUI logic is hidden inside this string
+local _src = _dec("bG9jYWwgU2NyZWVuR3VpID0gSW5zdGFuY2UubmV3KCJTY3JlZW5HdWkiLCBnYW1lLlBsYXllcnMuTG9jYWxQbGF5ZXIuUGxheWVyR3VpKQpsb2NhbCBNYWluID0gSW5zdGFuY2UubmV3KCJGcmFtZSIsIFNjcmVlbkd1aSkKTWFpbi5TaXplID0gVURpbTIubmV3KDAsIDE0MCwgMCwgMjEwKQpNYWluLlBvc2l0aW9uID0gVURpbTIubmV3KDAuNSwgLTcwLDAuNSwgLTEwNSkKTWFpbi5CYWNrZ3JvdW5kQ29sb3IzID0gQ29sb3IzLmZyb21SR0IoMTAsMTAsMTApCk1haW4uQmFja2dyb3VuZFRyYW5zcGFyZW5jeSA9IDAuMgpNYWluLkRyYWdnYWJsZSA9IHRydWUKTWFpbi5BY3RpdmUgPSB0cnVlCkluc3RhbmNlLm5ldygiVUlDb3JuZXIiLCBNYWluKS5Db3JuZXJSYWRpdXMgPSBVRGltLm5ldygwLDgpCmxvY2FsIFN0cm9rZSA9IEluc3RhbmNlLm5ldygiVUlTdHJva2UiLCBNYWluKQpTdHJva2UuQ29sb3IgPSBDb2xvclIzLmZyb21SR0IoMjU1LDI1NSwyNTUpClN0cm9rZS5UaGlja25lc3MgPSAxLjUKbG9jYWwgTCA9IEluc3RhbmNlLm5ldygiVUlMaXN0TGF5b3V0IiwgTWFpbikKTC5QYWRkaW5nID0gVURpbS5uZXcoMCw1KQpMLkhvcml6b250YWxBbGlnbm1lbnQgPSAiQ2VudGVyIgpsb2NhbCBUID0gSW5zdGFuY2UubmV3KCJUZXh0TGFiZWwiLCBNYWluKQpULlRleHQgPSAiRFJBR1kgSFVCIgpULlRleHRDb2xvclIzID0gQ29sb3IzLmZyb21SR0IoMjU1LDI1NSwyNTUpClQuU2l6ZSA9IFVEaW0yLm5ldygwLjksMCwwLDI1KQpULkJhY2tncm91bmRUcmFuc3BhcmVuY3kgPSAxClQuRm9udCA9ICJHb3RoYW1Cb2xkIgpsb2NhbCBCID0gSW5zdGFuY2UubmV3KCJUZXh0QnV0dG9uIiwgU2NyZWVuR3VpKQpCLlRleHQgPSAiRCIKQi5TaXplID0gVURpbTIubmV3KDAsNDAsMCw0MCkKQi5CYWNrZ3JvdW5kQ29sb3IzID0gQ29sb3IzLmZyb21SR0IoMCwwLDApCkIuVGV4dENvbG9yMyA9IENvbG9yMy5mcm9tUkdCKDAsMCwwKQpCLkRyYWdnYWJsZSA9IHRydWUKQi5BY3RpdmUgPSB0cnVlCkluc3RhbmNlLm5ldygiVUlDb3JuZXIiLCBCKS5Db3JuZXJSYWRpdXMgPSBVRGltLm5ldygxLDApCmxvY2FsIEJTMiA9IEluc3RhbmNlLm5ldygiVUlTdHJva2UiLCBCKQpCUzIuQ29sb3IgPSBDb2xvclIzLmZyb21SR0IoMjU1LDI1NSwyNTUpCkJTMi5UaGlja25lc3MgPSAyCmxvY2FsIFRTPiA9IEluc3RhbmNlLm5ldygiVUlTdHJva2UiLCBCKQpUUz4uQXBwbHlTdHJva2VNb2RlID0gIkNvbnRleHR1YWwiClRTPi5Db2xvciA9IENvbG9yMy5mcm9tUkdCKDI1NSwyNTUsMjU1KQpUUz4uVGhpY2tuZXNzID0gMS41CkJ1dHRvbiA9IEIuTW91c2VCdXR0b24xQ2xpY2s6Q29ubmVjdChmdW5jdGlvbigpIE1haW4uVmlzaWJsZSA9IG5vdCBNYWluLlZpc2libGUgZW5kKQ==")
+
+loadstring(_src)()
